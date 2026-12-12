@@ -21,7 +21,7 @@
 <meta name="twitter:title" content="Cuervo Pajón — Bandoneón santiagueño">
 <meta name="twitter:description" content="Contrataciones para festivales, peñas, teatros y eventos.">
 <meta name="twitter:image" content="https://cuervo-pajon.vercel.app/img/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Cuervo Pajón","alternateName":"Hugo Cuervo Pajón","url":"https://cuervo-pajon.vercel.app/","image":"https://cuervo-pajon.vercel.app/img/og.jpg","logo":"https://cuervo-pajon.vercel.app/img/logo.png","genre":["Folclore argentino","Chacarera"],"foundingLocation":{"@type":"Place","name":"Santiago del Estero, Argentina"},"email":"pajoncuervo@gmail.com","telephone":"+5491176362215","sameAs":["https://www.instagram.com/cuervopajonoficial","https://www.tiktok.com/@cuervopajon","https://www.facebook.com/share/1BoVqpyUYT/","https://open.spotify.com/track/7a306mFDIBVPK0vFehuVUT","https://www.youtube.com/channel/UCHpPxvjpYY4I3WnvXrya0HQ"],"album":[{"@type":"MusicAlbum","name":"Grito","byArtist":{"@type":"MusicGroup","name":"El Cuervo y Los Brujos"}},{"@type":"MusicAlbum","name":"Osamenta","byArtist":{"@type":"MusicGroup","name":"El Cuervo y Los Brujos"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Cuervo Pajón","alternateName":"Hugo Cuervo Pajón","url":"https://cuervo-pajon.vercel.app/","image":"https://cuervo-pajon.vercel.app/img/og.jpg","logo":"https://cuervo-pajon.vercel.app/img/logo.png","genre":["Folclore argentino","Chacarera"],"foundingLocation":{"@type":"Place","name":"Santiago del Estero, Argentina"},"email":"pajoncuervo@gmail.com","telephone":"+5491176362215","sameAs":["https://www.instagram.com/cuervopajonoficial","https://www.tiktok.com/@cuervopajon","https://www.facebook.com/share/1BoVqpyUYT/","https://open.spotify.com/track/7a306mFDIBVPK0vFehuVUT","https://www.youtube.com/channel/UCHpPxvjpYY4I3WnvXrya0HQ"],"album":[{"@type":"MusicAlbum","name":"Grito","byArtist":{"@type":"MusicGroup","name":"El Cuervo y Los Brujos"}},{"@type":"MusicAlbum","name":"Osamenta","image":"https://cuervo-pajon.vercel.app/img/osamenta.jpg","byArtist":{"@type":"MusicGroup","name":"El Cuervo y Los Brujos"}}]}</script>
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -356,6 +356,18 @@ h2{font-size:clamp(34px,5vw,54px);color:var(--moon)}
 .disc::before{content:"";position:absolute;top:18px;right:-40px;width:150px;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1c1d22 2px 4px);box-shadow:inset 0 0 0 52px #111,inset 0 0 0 58px var(--ember);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .disc:hover{border-color:rgba(217,138,61,.55)}.disc:hover::before{transform:translateX(-24px) rotate(120deg)}
 .disc small{position:relative;color:var(--soft);font-size:13px}.disc h3{position:relative;font-size:30px;color:var(--moon)}
+.disc.cov{padding:16px;justify-content:flex-start;gap:14px}
+.disc.cov::before{display:none}
+.sleeve{position:relative;width:84%;aspect-ratio:1}
+.sleeve .vin{position:absolute;inset:4% -2% 4% auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#111 0 4%,var(--ember) 4.5% 17%,#111 17.5% 19%,transparent 19.5%),repeating-radial-gradient(circle,#111 0 2px,#1d1e23 2px 4px);box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sleeve .art{position:relative;z-index:1;display:grid;place-items:center;width:100%;height:100%;border-radius:6px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.sleeve .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sleeve .art.ph{background:radial-gradient(120% 90% at 30% 20%,#2a2219,#0d0d10 70%);border:1px solid var(--line)}
+.sleeve .art.ph img{width:46%;height:auto;opacity:.85}
+.sleeve .art.ph b{position:absolute;bottom:9%;left:0;right:0;text-align:center;font-family:Oswald,sans-serif;font-weight:500;font-size:clamp(20px,3vw,30px);letter-spacing:.18em;color:var(--moon)}
+.disc.cov:hover .vin{transform:translateX(16%) rotate(160deg)}
+.disc.cov:hover .art img{transform:scale(1.04)}
+.disc.cov .art.ph img{transform:none!important}
 .plats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .plat{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--moon);font-weight:500;background:linear-gradient(90deg,rgba(217,138,61,.0),rgba(217,138,61,.0));transition:background .4s,border-color .4s}
 .plat:hover{border-color:rgba(217,138,61,.55);background:linear-gradient(90deg,rgba(217,138,61,.14),rgba(217,138,61,0))}
@@ -369,8 +381,8 @@ h2{font-size:clamp(34px,5vw,54px);color:var(--moon)}
     <p class="kicker rv">Discografía y escucha</p>
     <h2 class="rv">El Cuervo y Los Brujos</h2>
     <div class="discs">
-      <div class="disc rv"><small>Disco</small><h3>Grito</h3></div>
-      <div class="disc rv" style="--d:.1s"><small>Disco</small><h3>Osamenta</h3></div>
+      <div class="disc cov rv"><div class="sleeve"><span class="vin"></span><div class="art ph"><img src="img/logo.png" alt="" loading="lazy"><b>GRITO</b></div></div><div><small>Disco</small><h3>Grito</h3></div></div>
+      <div class="disc cov rv" style="--d:.1s"><div class="sleeve"><span class="vin"></span><div class="art"><img src="img/osamenta.jpg" alt="Portada del disco Osamenta, de El Cuervo y Los Brujos (Utopía Producciones)" loading="lazy" width="800" height="800"></div></div><div><small>Disco · Utopía Producciones</small><h3>Osamenta</h3></div></div>
     </div>
     <div class="plats">
       <a class="plat rv" href="https://open.spotify.com/track/7a306mFDIBVPK0vFehuVUT"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 10c3-1 6.5-.8 9 .8M8 13.2c2.4-.7 5.2-.5 7.3.8M8.7 16c1.9-.5 3.9-.3 5.5.6"/></svg><span>Spotify<small>Escuchar</small></span></a>
