@@ -6,6 +6,7 @@ Sitio de una sola página para Hugo "Cuervo" Pajón, bandoneonista de folclore s
 
 - `index.html`: todo el sitio (HTML, CSS y JS en un solo archivo, sin dependencias).
 - `img/`: fotos del artista, logo (`logo.png`, también favicon) e imagen para compartir (`og.jpg`).
+- `video/cuervo-en-vivo.mp4`: video en vivo (comprimido para web) con portada en `img/video-poster.jpg`.
 - `presskit-cuervo-pajon.pdf`: press kit descargable de 2 páginas.
 - `robots.txt` y `sitemap.xml`: SEO.
 
