@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cuervo-pajon.vercel.app/sitemap.xml

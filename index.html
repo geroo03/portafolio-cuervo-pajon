@@ -5,7 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cuervo Pajón — Bandoneón santiagueño</title>
 <meta name="claude:search" content="Sitio portafolio de un bandoneonista de folclore santiagueño y chacarera, con fotos en vivo, biografía, galería con visor, discografía, sección para organizadores de eventos, formato de show con rider técnico y datos de contratación. Estética nocturna de escenario, negro y luz cálida, con animaciones al hacer scroll y tarjetas interactivas. Funciona como press kit web o página de artista para festivales y eventos.">
+<meta name="description" content="Cuervo Pajón, bandoneonista de folclore santiagueño y chacarera. Biografía, fotos en vivo, discografía, rider técnico y contrataciones para festivales, peñas, teatros y eventos privados.">
+<link rel="canonical" href="https://cuervo-pajon.vercel.app/">
+<meta name="theme-color" content="#0b0c0f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Cuervo Pajón">
+<meta property="og:title" content="Cuervo Pajón — Bandoneón santiagueño">
+<meta property="og:description" content="Raíz y vanguardia del folclore santiagueño. Contrataciones para festivales, peñas, teatros y eventos.">
+<meta property="og:url" content="https://cuervo-pajon.vercel.app/">
+<meta property="og:image" content="https://cuervo-pajon.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cuervo Pajón tocando el bandoneón en escena">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cuervo Pajón — Bandoneón santiagueño">
+<meta name="twitter:description" content="Contrataciones para festivales, peñas, teatros y eventos.">
+<meta name="twitter:image" content="https://cuervo-pajon.vercel.app/img/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Cuervo Pajón","alternateName":"Hugo Cuervo Pajón","url":"https://cuervo-pajon.vercel.app/","image":"https://cuervo-pajon.vercel.app/img/og.jpg","logo":"https://cuervo-pajon.vercel.app/img/logo.png","genre":["Folclore argentino","Chacarera"],"foundingLocation":{"@type":"Place","name":"Santiago del Estero, Argentina"},"email":"pajoncuervo@gmail.com","telephone":"+5491176362215","sameAs":["https://www.instagram.com/cuervopajonoficial","https://www.tiktok.com/@cuervopajon","https://www.facebook.com/share/1BoVqpyUYT/","https://open.spotify.com/track/7a306mFDIBVPK0vFehuVUT"],"album":[{"@type":"MusicAlbum","name":"Grito","byArtist":{"@type":"MusicGroup","name":"El Cuervo y Los Brujos"}},{"@type":"MusicAlbum","name":"Osamenta","byArtist":{"@type":"MusicGroup","name":"El Cuervo y Los Brujos"}}]}</script>
 <link rel="icon" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +115,7 @@ h2{font-size:clamp(34px,5vw,54px);color:var(--moon)}
   <a class="brand" href="#inicio"><img src="img/logo.png" alt="" width="42" height="36">CUERVO PAJÓN</a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="links" id="links" aria-label="Secciones">
-    <a href="#bio">Biografía</a><a href="#sello">Su sello</a><a href="#galeria">En vivo</a><a href="#musica">Música</a><a href="#eventos">Eventos</a><a href="#show">Rider</a>
+    <a href="#bio">Biografía</a><a href="#sello">Su sello</a><a href="#galeria">En vivo</a><a href="#musica">Música</a><a href="#eventos">Eventos</a><a href="#show">Rider</a><a href="#consulta">Consultá</a>
     <a class="btn fill" href="#contratar">Contratar</a>
   </nav>
 </div></header>
@@ -378,6 +396,54 @@ h2{font-size:clamp(34px,5vw,54px);color:var(--moon)}
 </div></section>
 
 <style>
+.cq .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,64px);align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;padding:clamp(20px,3vw,32px);background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.field{display:grid;gap:6px}.field.full{grid-column:1/-1}
+.field label{font-size:14px;color:var(--soft)}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:#0f1014;color:var(--moon);font:16px Inter,sans-serif;transition:border-color .25s,box-shadow .25s}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(217,138,61,.2)}
+.form .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.form .note{font-size:13px;color:var(--soft);margin:0}
+.form .err{grid-column:1/-1;margin:0;color:#f0a37a;font-size:14px;min-height:1em}
+.pk{position:sticky;top:96px;display:grid;gap:16px}
+.pkcard{display:block;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:transform .4s,border-color .4s}
+.pkcard:hover{transform:translateY(-5px);border-color:rgba(217,138,61,.55)}
+.pkcard img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.pkcard div{padding:20px 22px 24px}.pkcard h3{font-size:24px;color:var(--moon);margin-bottom:8px}.pkcard p{margin:0 0 16px;color:#c6c0b2;font-size:15px}
+@media(max-width:900px){.cq .wrap{grid-template-columns:1fr}.pk{position:static}}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+</style>
+<section class="band cq" id="consulta"><div class="wrap">
+  <div>
+    <p class="kicker rv">Consultá por tu fecha</p>
+    <h2 class="rv">Pedí disponibilidad y presupuesto</h2>
+    <p class="sub rv">Completá los datos y se abre WhatsApp con tu consulta lista para enviar al manager.</p>
+    <form class="form rv" id="cform" novalidate>
+      <div class="field"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+      <div class="field"><label for="f-org">Organización o evento (opcional)</label><input id="f-org" name="org" autocomplete="organization"></div>
+      <div class="field"><label for="f-tipo">Tipo de evento</label><select id="f-tipo" name="tipo" required><option value="">Elegí una opción</option><option>Festival</option><option>Peña</option><option>Teatro o sala</option><option>Evento cultural o institucional</option><option>Evento privado</option><option>Evento corporativo</option><option>Otro</option></select></div>
+      <div class="field"><label for="f-fecha">Fecha tentativa</label><input id="f-fecha" name="fecha" type="date"></div>
+      <div class="field"><label for="f-ciudad">Ciudad y provincia</label><input id="f-ciudad" name="ciudad" required></div>
+      <div class="field"><label for="f-pub">Público estimado (opcional)</label><input id="f-pub" name="publico" inputmode="numeric" placeholder="Ej.: 300 personas"></div>
+      <div class="field full"><label for="f-msg">Mensaje (opcional)</label><textarea id="f-msg" name="mensaje" placeholder="Contanos horario, duración del show, si hay sonido en el lugar…"></textarea></div>
+      <p class="err" id="ferr" role="alert"></p>
+      <div class="acts">
+        <button class="btn fill" type="submit"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Enviar por WhatsApp</button>
+        <a class="btn ghost" id="fmail" href="mailto:pajoncuervo@gmail.com">Enviar por email</a>
+      </div>
+      <p class="note" style="grid-column:1/-1">No guardamos tus datos: la consulta va directo al WhatsApp o mail del manager.</p>
+    </form>
+  </div>
+  <aside class="pk">
+    <a class="pkcard rv" href="presskit-cuervo-pajon.pdf" target="_blank" rel="noopener" style="text-decoration:none">
+      <img src="img/og.jpg" alt="Portada del press kit de Cuervo Pajón" width="1200" height="630" loading="lazy">
+      <div><h3>Press kit</h3><p>Biografía, fotos, discografía, rider técnico y contacto en un PDF de 2 páginas.</p><span class="btn ghost"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar PDF</span></div>
+    </a>
+  </aside>
+</div></section>
+
+<style>
 .hire{position:relative;overflow:hidden;background:#000}
 .hire>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;opacity:.45}
 .hire::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,12,15,.97) 0%,rgba(11,12,15,.86) 55%,rgba(11,12,15,.6) 100%)}
@@ -432,8 +498,19 @@ footer a{color:var(--soft)}
 <footer><div class="wrap">
   <span class="sig"><img src="img/logo.png" alt="Logo de Cuervo Pajón: un cuervo sobre un bandoneón" width="60" height="52">Cuervo Pajón · Corazón santiagueño</span>
   <span>Contrataciones: +54 9 11 7636-2215</span>
+  <a href="presskit-cuervo-pajon.pdf" target="_blank" rel="noopener">Descargar press kit (PDF)</a>
   <span>Fotos: Selena Jara Fotografía y archivo del artista</span>
 </div></footer>
+
+<style>
+.wa{position:fixed;right:18px;bottom:18px;z-index:14;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 16px;border-radius:999px;background:#25d366;color:#06240f;font-weight:600;text-decoration:none;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transform:translateY(120px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wa.show{transform:none}.wa:hover{background:#3ee07a}
+.wa svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2}
+.wa::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:ping 2.4s 3s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:560px){.wa span{display:none}.wa{width:58px;padding:0;justify-content:center}}
+</style>
+<a class="wa" id="wa" href="https://wa.me/5491176362215?text=Hola%2C%20quiero%20consultar%20por%20una%20presentaci%C3%B3n%20de%20Cuervo%20Paj%C3%B3n" aria-label="Escribir por WhatsApp al manager"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 1.8 3.8 4 4.6l1.2-1.1 1.8.8-.3 1.6c-3.6.2-7.4-3.4-7.3-7l1.6-.3.8 1.8z"/></svg><span>Consultá</span></a>
 
 <script>
 {
@@ -522,6 +599,38 @@ footer a{color:var(--soft)}
     intro.addEventListener('click', finish);
     addEventListener('keydown', finish, { once: true });
   }
+}
+{
+  const wa = document.getElementById('wa');
+  const t = () => wa.classList.toggle('show', scrollY > innerHeight * 0.6);
+  addEventListener('scroll', t, { passive: true }); t();
+  const f = document.getElementById('cform'), err = document.getElementById('ferr'), mail = document.getElementById('fmail');
+  const val = n => f.elements[n].value.trim();
+  const fmtDate = v => { if (!v) return ''; const [y, m, d] = v.split('-'); return d + '/' + m + '/' + y; };
+  const text = () => {
+    const L = ['Hola, quiero consultar por una presentación de Cuervo Pajón.', '', 'Nombre: ' + val('nombre')];
+    if (val('org')) L.push('Organización/evento: ' + val('org'));
+    L.push('Tipo de evento: ' + val('tipo'));
+    if (val('fecha')) L.push('Fecha tentativa: ' + fmtDate(val('fecha')));
+    L.push('Lugar: ' + val('ciudad'));
+    if (val('publico')) L.push('Público estimado: ' + val('publico'));
+    if (val('mensaje')) L.push('', val('mensaje'));
+    return L.join('\n');
+  };
+  const check = () => {
+    const miss = [['nombre', 'tu nombre'], ['tipo', 'el tipo de evento'], ['ciudad', 'la ciudad']].filter(([n]) => !val(n));
+    err.textContent = miss.length ? 'Falta completar ' + miss.map(m => m[1]).join(', ') + '.' : '';
+    if (miss.length) f.elements[miss[0][0]].focus();
+    return !miss.length;
+  };
+  const upd = () => { mail.href = 'mailto:pajoncuervo@gmail.com?subject=' + encodeURIComponent('Consulta por presentación de Cuervo Pajón') + '&body=' + encodeURIComponent(text()); };
+  f.addEventListener('input', upd); upd();
+  f.addEventListener('submit', e => {
+    e.preventDefault(); if (!check()) return;
+    const a = document.createElement('a'); a.href = 'https://wa.me/5491176362215?text=' + encodeURIComponent(text()); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  mail.addEventListener('click', e => { if (!check()) e.preventDefault(); });
 }
 </script>
 </body>

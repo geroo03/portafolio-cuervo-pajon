@@ -5,7 +5,9 @@ Sitio de una sola página para Hugo "Cuervo" Pajón, bandoneonista de folclore s
 ## Estructura
 
 - `index.html`: todo el sitio (HTML, CSS y JS en un solo archivo, sin dependencias).
-- `img/`: fotos del artista y logo (`logo.png`, también usado como favicon).
+- `img/`: fotos del artista, logo (`logo.png`, también favicon) e imagen para compartir (`og.jpg`).
+- `presskit-cuervo-pajon.pdf`: press kit descargable de 2 páginas.
+- `robots.txt` y `sitemap.xml`: SEO.
 
 ## Ver en local
 
@@ -17,7 +19,7 @@ npx serve .
 
 ## Publicar
 
-Es un sitio estático: se puede subir tal cual a Netlify, Vercel o GitHub Pages (rama `main`, carpeta raíz).
+Desplegado en Vercel (proyecto `cuervo-pajon`), conectado a este repo: cada push a `main` publica una versión nueva.
 
 ## Créditos
 
