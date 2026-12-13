@@ -64,12 +64,6 @@ h2{font-size:clamp(34px,5vw,54px);color:var(--moon)}
 .intro .mark span{font:700 clamp(22px,4vw,34px)/1 Oswald,sans-serif;letter-spacing:.3em;color:#ece6d6;text-transform:uppercase;padding-left:.3em;transition:opacity .8s}
 .intro.lift .mark span{opacity:0}
 .intro .skip{position:absolute;right:20px;bottom:20px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2b2d35;background:transparent;color:#aaa496;font:500 13px Inter,sans-serif;cursor:pointer}
-.flock{position:fixed;inset:0;z-index:41;pointer-events:none;overflow:hidden}
-.crow{position:absolute;left:0;top:0;width:110px;height:64px;color:#08080a;filter:drop-shadow(0 0 1.5px rgba(236,230,214,.55))}
-.crow svg{width:100%;height:100%;overflow:visible}
-.crow .w{transform-box:fill-box;transform-origin:50% 100%;animation:flap var(--f,.42s) ease-in-out infinite alternate}
-.crow .w2{animation-delay:.06s;opacity:.75}
-@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.55)}}
 .intro-on .hero *,.intro-on .hero>img{animation-play-state:paused!important}
 </style>
 </head>
@@ -78,7 +72,6 @@ h2{font-size:clamp(34px,5vw,54px);color:var(--moon)}
   <div class="mark"><img src="img/logo.png" alt="" width="260" height="226"><span>Cuervo Pajón</span></div>
   <button class="skip" id="skip" tabindex="-1">Saltar</button>
 </div>
-<div class="flock" id="flock" aria-hidden="true"></div>
 <script>
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -623,28 +616,7 @@ footer a{color:var(--soft)}
   }
 }
 {
-  const intro = document.getElementById('intro'), flock = document.getElementById('flock');
-  const crowSvg = '<svg viewBox="0 0 120 70"><g class="w w2"><path fill="currentColor" d="M64 34C60 22 54 12 40 4l4 8-10-2 6 8C46 24 52 30 56 37z"/></g><path fill="currentColor" d="M30 40c10-7 26-10 42-9l12-4 14 3-12 4c-4 6-14 10-28 11l-14 1-16 8-8 6 4-10z"/><g class="w"><path fill="currentColor" d="M58 36C52 22 42 10 22 2l4 6-10-2 6 6H12l8 6-10 2c14 6 26 12 36 20z"/></g></svg>';
-  const fly = (count, fromCenter, color) => {
-    for (let i = 0; i < count; i++) {
-      const c = document.createElement('div');
-      c.className = 'crow'; c.innerHTML = crowSvg; c.style.color = color;
-      c.style.setProperty('--f', (0.32 + Math.random() * 0.2).toFixed(2) + 's');
-      flock.appendChild(c);
-      const s = 0.45 + Math.random() * 0.9, W = innerWidth, H = innerHeight;
-      const x0 = fromCenter ? W / 2 - 45 + (Math.random() - 0.5) * 60 : -140;
-      const y0 = fromCenter ? H / 2 - 60 + (Math.random() - 0.5) * 40 : H * (0.35 + Math.random() * 0.4);
-      const x1 = W + 160, y1 = fromCenter ? -120 - Math.random() * H * 0.3 + H * Math.random() * 0.5 : y0 - H * (0.25 + Math.random() * 0.3);
-      const xm = (x0 + x1) / 2, ym = Math.min(y0, y1) - 40 - Math.random() * 120;
-      const a = c.animate([
-        { transform: `translate(${x0}px,${y0}px) scale(${s * 0.4})`, opacity: 0 },
-        { transform: `translate(${(x0 + xm) / 2}px,${(y0 + ym) / 2}px) scale(${s * 0.8})`, opacity: 1, offset: 0.2 },
-        { transform: `translate(${xm}px,${ym}px) scale(${s})`, opacity: 1, offset: 0.55 },
-        { transform: `translate(${x1}px,${y1}px) scale(${s * 1.1})`, opacity: 1 }
-      ], { duration: 2400 + Math.random() * 1600, delay: i * 90 + Math.random() * 160, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'both' });
-      a.onfinish = () => c.remove();
-    }
-  };
+  const intro = document.getElementById('intro');
   if (intro) {
     let done = false;
     const finish = () => {
@@ -653,8 +625,8 @@ footer a{color:var(--soft)}
       document.documentElement.classList.remove('intro-on');
       setTimeout(() => intro.remove(), 1000);
     };
-    setTimeout(() => { intro.classList.add('lift'); fly(innerWidth < 600 ? 7 : 11, true, '#08080a'); }, 900);
-    setTimeout(() => { fly(5, false, '#08080a'); finish(); }, 1700);
+    setTimeout(() => intro.classList.add('lift'), 900);
+    setTimeout(finish, 1700);
     document.getElementById('skip').addEventListener('click', finish);
     intro.addEventListener('click', finish);
     addEventListener('keydown', finish, { once: true });
