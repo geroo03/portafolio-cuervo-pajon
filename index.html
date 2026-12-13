@@ -277,7 +277,7 @@ h2{font-size:clamp(34px,5vw,54px);color:var(--moon)}
 </div>
   <div class="wrap shared">
     <p class="kicker rv">Compartió escenario con</p>
-    <ul class="names"><li class="rv" style="--d:0.00s"><b>Abel Pintos</b></li><li class="rv" style="--d:0.05s"><b>Peteco Carabajal</b></li><li class="rv" style="--d:0.10s"><b>Don Carlos Carabajal</b><small>Padre de la Chacarera</small></li><li class="rv" style="--d:0.15s"><b>Roxana Carabajal</b></li><li class="rv" style="--d:0.20s"><b>Cuti y Roberto Carabajal</b></li><li class="rv" style="--d:0.00s"><b>Horacio Banegas</b></li><li class="rv" style="--d:0.05s"><b>Zamba Quipildor</b></li><li class="rv" style="--d:0.10s"><b>El Chango Nieto</b></li><li class="rv" style="--d:0.15s"><b>Alfredo Ábalos</b></li><li class="rv" style="--d:0.20s"><b>Los Hermanos Ábalos</b></li><li class="rv" style="--d:0.00s"><b>Tamara Castro</b></li><li class="rv" style="--d:0.05s"><b>Mario Álvarez Quiroga</b></li><li class="rv" style="--d:0.10s"><b>Carla Pugliese</b></li><li class="rv" style="--d:0.15s"><b>Las Black and Blues</b><small>Trío de jazz</small></li><li class="rv" style="--d:0.20s"><b>Tango electrónico</b><small>Varios grupos</small></li></ul>
+    <ul class="names"><li class="rv" style="--d:0.00s"><b>Abel Pintos</b></li><li class="rv" style="--d:0.05s"><b>Peteco Carabajal</b></li><li class="rv" style="--d:0.10s"><b>Don Carlos Carabajal</b><small>Padre de la Chacarera</small></li><li class="rv" style="--d:0.15s"><b>Roxana Carabajal</b></li><li class="rv" style="--d:0.20s"><b>Cuti y Roberto Carabajal</b></li><li class="rv" style="--d:0.00s"><b>Horacio Banegas</b></li><li class="rv" style="--d:0.05s"><b>Zamba Quipildor</b></li><li class="rv" style="--d:0.10s"><b>El Chango Nieto</b></li><li class="rv" style="--d:0.15s"><b>Alfredo Ábalos</b></li><li class="rv" style="--d:0.20s"><b>Los Hermanos Ábalos</b></li><li class="rv" style="--d:0.00s"><b>Vitillo Ábalos</b></li><li class="rv" style="--d:0.05s"><b>Pablo Raúl Trullenque</b><small>Autor de grandes obras</small></li><li class="rv" style="--d:0.00s"><b>Tamara Castro</b></li><li class="rv" style="--d:0.05s"><b>Mario Álvarez Quiroga</b></li><li class="rv" style="--d:0.10s"><b>Carla Pugliese</b></li><li class="rv" style="--d:0.15s"><b>Las Black and Blues</b><small>Trío de jazz</small></li><li class="rv" style="--d:0.20s"><b>Tango electrónico</b><small>Varios grupos</small></li></ul>
   </div>
 </section>
 
@@ -327,6 +327,13 @@ h2{font-size:clamp(34px,5vw,54px);color:var(--moon)}
 .live{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(11,12,15,.7);font-size:12px;color:var(--moon)}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5484d;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.3}}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.clip{display:flex;flex-direction:column;gap:8px;width:100%;padding:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--moon);font:500 14px Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color .3s,transform .3s}
+.clip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;filter:saturate(.8) brightness(.8);transition:filter .3s}
+.clip small{display:block;color:var(--soft);font-size:12px;font-weight:400}
+.clip:hover{border-color:rgba(217,138,61,.55);transform:translateY(-2px)}.clip:hover img{filter:none}
+.clip[aria-pressed="true"]{border-color:var(--ember);box-shadow:0 0 0 1px var(--ember)}.clip[aria-pressed="true"] img{filter:none}
+@media(max-width:480px){.clips{gap:8px}.clip{padding:6px;font-size:13px}}
 .vid .sub{max-width:48ch}
 .vid .stats{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 30px;padding:0;list-style:none}
 .vid .stats li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;background:var(--card)}
@@ -335,14 +342,19 @@ h2{font-size:clamp(34px,5vw,54px);color:var(--moon)}
 <section class="band vid" id="video"><div class="wrap">
   <figure class="phone rv" style="margin:0">
     <video id="vid" src="video/cuervo-en-vivo.mp4" poster="img/video-poster.jpg" muted loop playsinline preload="none" aria-label="Video: el Cuervo tocando el bandoneón en vivo mientras el público baila"></video>
-    <span class="live">En vivo</span>
+    <span class="live" id="vlabel">En vivo · Pista llena</span>
     <button class="snd" id="snd" type="button" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 4M21 9l-4 4"/></svg><span>Activar sonido</span></button>
   </figure>
   <div>
     <p class="kicker rv">Así se vive</p>
     <h2 class="rv">El bandoneón al frente, la pista llena</h2>
-    <p class="sub rv">Un show del Cuervo no se mira sentado: la chacarera llama al baile y la gente responde. Así suena y así se vive una noche con su bandoneón.</p>
+    <p class="sub rv">Un show del Cuervo no se mira sentado: la chacarera llama al baile y la gente responde. De la peña al aire libre al teatro con ballet, así suena su bandoneón.</p>
     <ul class="stats rv"><li>Música en vivo</li><li>Para bailar</li><li>Folclore santiagueño</li></ul>
+    <ul class="clips rv" aria-label="Elegí un video">
+      <li><button class="clip" type="button" aria-pressed="true" data-src="video/cuervo-en-vivo.mp4" data-poster="img/video-poster.jpg" data-label="En vivo · Pista llena" data-alt="Video: el Cuervo tocando el bandoneón en vivo mientras el público baila"><img src="img/video-poster.jpg" alt="" loading="lazy"><span>Pista llena<small>0:46</small></span></button></li>
+      <li><button class="clip" type="button" aria-pressed="false" data-src="video/cuervo-teatro.mp4" data-poster="img/poster-teatro.jpg" data-label="En vivo · Teatro" data-alt="Video: el Cuervo en un teatro, acompañando a un ballet folclórico con guitarras"><img src="img/poster-teatro.jpg" alt="" loading="lazy"><span>Teatro con ballet<small>0:29</small></span></button></li>
+      <li><button class="clip" type="button" aria-pressed="false" data-src="video/cuervo-pena.mp4" data-poster="img/poster-pena.jpg" data-label="En vivo · Peña" data-alt="Video: el Cuervo tocando el bandoneón de pie en una peña al aire libre"><img src="img/poster-pena.jpg" alt="" loading="lazy"><span>Peña al aire libre<small>0:23</small></span></button></li>
+    </ul>
     <a class="btn fill rv" href="#consulta">Quiero este show en mi evento</a>
   </div>
 </div></section>
@@ -688,6 +700,16 @@ footer a{color:var(--soft)}
     if ('IntersectionObserver' in window && !reduce) {
       new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { v.preload = 'auto'; play(); } else v.pause(); }), { threshold: 0.35 }).observe(v);
     }
+    const lab = document.getElementById('vlabel');
+    document.querySelectorAll('.clip').forEach(c => c.addEventListener('click', () => {
+      if (c.getAttribute('aria-pressed') === 'true') return;
+      document.querySelectorAll('.clip').forEach(o => o.setAttribute('aria-pressed', o === c));
+      v.poster = c.dataset.poster; v.src = c.dataset.src;
+      v.setAttribute('aria-label', c.dataset.alt); lab.textContent = c.dataset.label;
+      v.preload = 'auto'; play();
+      // En celular el video queda arriba del selector: lo traemos a la vista para que se vea el cambio.
+      if (matchMedia('(max-width: 820px)').matches) v.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }));
     b.addEventListener('click', () => {
       const on = v.muted;
       v.muted = !on; if (on) { v.currentTime = 0; } play();
